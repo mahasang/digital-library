@@ -34,18 +34,23 @@ const config: Config = {
           muted: "rgb(var(--stage-muted) / <alpha-value>)",
           panel: "rgb(var(--stage-panel) / <alpha-value>)",
         },
+        // Redesign A: brand = น้ำเงินอมเขียวเข้ม (600 = --color-accent)
         brand: {
-          50: "#EBF0FA",
-          100: "#D4E0F5",
-          200: "#AABDE8",
-          300: "#7F9AD9",
-          400: "#5477C9",
-          500: "#3A5EAE",
-          600: "#2D4A8C",
-          700: "#1E3363",
-          800: "#162850",
-          900: "#0F1E3D",
-          950: "#080F1F",
+          50: "#E8F3F3",
+          100: "#CFE5E6",
+          200: "#A0CBCD",
+          300: "#6FAFB3",
+          400: "#3F9298",
+          500: "#1A767D",
+          600: "#0D5C63",
+          700: "#0A4A50",
+          800: "#08393D",
+          900: "#062A2D",
+          950: "#031719",
+        },
+        gilt: {
+          DEFAULT: "var(--color-gilt)",
+          ink: "var(--color-gilt-ink)",
         },
         // Design-foundation semantic tokens (Hallmark Audit Phase 0).
         // Backed by the CSS custom properties in app/globals.css so they
@@ -75,8 +80,15 @@ const config: Config = {
         "focus-ring": "var(--color-focus-ring)",
       },
       fontFamily: {
+        serif: [
+          "var(--font-noto-serif-thai)",
+          "var(--font-noto-lao)",
+          "ui-serif",
+          "serif",
+        ],
         sans: [
           "var(--font-noto-thai)",
+          "var(--font-noto-lao-sans)",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",

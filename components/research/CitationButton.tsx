@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Quote, Check, Copy } from "lucide-react";
 import type { ResearchItem } from "@/types/research";
 
@@ -15,6 +16,7 @@ function buildCitation(item: CitationSource): string {
 }
 
 export default function CitationButton({ item }: { item: CitationSource }) {
+  const t = useTranslations("researchActions");
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const citation = buildCitation(item);
@@ -39,7 +41,7 @@ export default function CitationButton({ item }: { item: CitationSource }) {
         className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50"
       >
         <Quote className="h-3.5 w-3.5" />
-        อ้างอิง
+        {t("cite")}
       </button>
 
       {open && (
@@ -57,7 +59,7 @@ export default function CitationButton({ item }: { item: CitationSource }) {
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              {copied ? "คัดลอกแล้ว" : "คัดลอกข้อความอ้างอิง"}
+              {copied ? t("copied") : t("copyCitation")}
             </button>
           </div>
         </>

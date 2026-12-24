@@ -64,7 +64,7 @@ export default function Header({
   }, [pathname]);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-gray-200 bg-[var(--color-surface-translucent)] backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-[var(--color-surface-translucent)] backdrop-blur">
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0">
@@ -75,14 +75,14 @@ export default function Header({
                 width={36}
                 height={36}
                 priority
-                className="h-9 w-9 rounded-lg object-cover"
+                className="h-9 w-9 object-cover"
               />
             ) : (
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+              <span className="flex h-9 w-9 items-center justify-center border-b-2 border-gilt bg-brand-600 text-white">
                 <BookOpen className="h-5 w-5" />
               </span>
             )}
-            <span className="block max-w-[140px] truncate text-sm font-bold leading-tight text-gray-900 sm:max-w-[220px] sm:whitespace-normal sm:line-clamp-2">
+            <span className="block max-w-[140px] truncate font-serif text-sm font-semibold leading-tight text-gray-900 sm:max-w-[240px] sm:whitespace-normal sm:line-clamp-2">
               {siteName ?? tHeader("siteName")}
             </span>
           </Link>
@@ -97,10 +97,11 @@ export default function Header({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  aria-current={active ? "page" : undefined}
+                  className={`border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-accent-soft text-accent-ink"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      ? "border-gilt text-gray-900"
+                      : "border-transparent text-gray-600 hover:border-border-strong hover:text-gray-900"
                   }`}
                 >
                   {link.label}

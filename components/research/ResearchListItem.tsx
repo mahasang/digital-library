@@ -1,25 +1,13 @@
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Eye, Calendar, CalendarClock, FileSearch, Star } from "lucide-react";
 import AccessBadge from "@/components/research/AccessBadge";
 import CategoryCover from "@/components/research/CategoryCover";
 import { hasRealCoverImage } from "@/lib/categoryCover";
+import { formatPublishedDate, intlLocale } from "@/lib/formatDate";
 import type { ResearchCardItem } from "@/components/research/ResearchCard";
 import type { Category } from "@/types/research";
-
-/**
- * จัดรูปแบบวันที่เผยแพร่แบบไทย (ปี พ.ศ.) — duplicate จาก ResearchCard
- * เพื่อ keep scope เล็ก ถ้าต้องการ DRY ในอนาคตให้ย้ายไป lib/formatDate.ts
- */
-function formatPublishedDate(publishedAt: string): string | null {
-  const date = new Date(publishedAt);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("th-TH-u-ca-buddhist", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
-}
 
 /**
  * ไฮไลต์ snippet — duplicate จาก ResearchCard เพื่อ keep scope เล็ก
@@ -64,17 +52,19 @@ export default function ResearchListItem({
   categories: Category[];
   footerMode?: "default" | "recency";
 }) {
+  const locale = useLocale();
+  const t = useTranslations("researchActions");
   const category = categories.find((c) => c.id === item.categoryId);
   const showRealCover = hasRealCoverImage(item.coverImage);
-  const publishedLabel = footerMode === "recency" ? formatPublishedDate(item.publishedAt) : null;
+  const publishedLabel = footerMode === "recency" ? formatPublishedDate(item.publishedAt, locale) : null;
 
   return (
     <Link
       href={`/research/${item.id}`}
-      className="group flex items-start gap-4 rounded-lg border border-gray-200 bg-surface px-4 py-3.5 transition-colors hover:bg-surface-muted"
+      className="group flex items-start gap-4 border-b border-border px-1 py-4 transition-colors hover:bg-surface-muted"
     >
       {/* Thumbnail — สัดส่วน 3:4, กว้างคงที่ ไม่ยืดหยุ่น */}
-      <div className="relative h-16 w-12 shrink-0 overflow-hidden rounded-md bg-gray-100">
+      <div className="relative h-[72px] w-[52px] shrink-0 overflow-hidden bg-gray-100">
         {showRealCover ? (
           <Image
             src={item.coverImage}
@@ -91,7 +81,7 @@ export default function ResearchListItem({
       {/* Main content */}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {/* Title */}
-        <h2 className="line-clamp-2 text-sm font-semibold leading-snug text-gray-900 group-hover:text-accent-ink">
+        <h2 className="line-clamp-2 font-sans text-base font-semibold leading-snug text-gray-900 group-hover:text-accent-ink group-hover:underline">
           {item.titleTh}
         </h2>
 
@@ -105,9 +95,9 @@ export default function ResearchListItem({
           <div className="rounded-md bg-amber-50 px-2 py-1.5 text-xs leading-relaxed text-gray-600">
             <p className="mb-0.5 flex items-center gap-1 text-[11px] font-medium text-amber-700">
               <FileSearch className="h-3 w-3" aria-hidden="true" />
-              พบในเนื้อหาเอกสาร
+              {t("foundInDocument")}
               {item.isOcrMatch && (
-                <span className="font-normal text-amber-600">(จาก OCR อาจคลาดเคลื่อน)</span>
+                <span className="font-normal text-amber-600">{t("ocrMayBeInaccurate")}</span>
               )}
             </p>
             <p className="line-clamp-2">
@@ -136,7 +126,7 @@ export default function ResearchListItem({
           <AccessBadge accessLevel={item.accessLevel} />
           <span className="flex items-center gap-1">
             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            {item.views.toLocaleString("th-TH")}
+            {item.views.toLocaleString(intlLocale(locale))}
           </span>
           {item.ratingCount > 0 && (
             <span className="flex items-center gap-0.5">

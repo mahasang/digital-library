@@ -171,7 +171,8 @@
         "source": "Source",
         "viewSource": "View original",
         "opensInNewTab": "opens in a new tab"
-      }
+      },
+      "organizationLabel": "Organization"
     },
     "searchModeAll": "Search All",
     "searchModeBibliographic": "Bibliographic Data",
@@ -2473,5 +2474,22 @@
     "termsConfirm": "I accept the terms of use for this document and will use it only for the stated purpose",
     "cancel": "Cancel",
     "submit": "Submit request"
+  },
+  "researchActions": {
+    "favorite": "Add to favorites",
+    "favorited": "In favorites",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "cite": "Cite",
+    "copied": "Copied",
+    "copyCitation": "Copy citation",
+    "download": "Download file",
+    "downloaded": "Downloaded",
+    "downloadError": "Couldn’t download the file",
+    "downloadBlockedReadOnly": "Download not available (read online only)",
+    "downloadBlockedMetadata": "Download not available (summary only)",
+    "genericError": "Something went wrong",
+    "foundInDocument": "Found in the document",
+    "ocrMayBeInaccurate": "(from OCR, may be inaccurate)"
   }
 }

@@ -10,6 +10,7 @@ import ResearchGrid from "@/components/research/ResearchGrid";
 import type { SortOption } from "@/lib/search";
 import type { ResearchSearchResult, SearchMode } from "@/lib/data/research-search.server";
 import type { Category } from "@/types/research";
+import { intlLocale } from "@/lib/formatDate";
 
 /** หน่วงหลังหยุดพิมพ์ก่อนค้นหา — ทุกครั้งที่ URL เปลี่ยน เซิร์ฟเวอร์ต้อง render ใหม่
  * (รวมการค้นเนื้อหา PDF) จึงไม่ควรยิงทุกตัวอักษร */
@@ -193,7 +194,7 @@ export default function ResearchExplorer({
         <p className="text-sm text-gray-600" aria-live="polite" aria-atomic="true">
           {t("resultsFoundBefore")}{" "}
           <span className="font-semibold text-gray-900">
-            {result.total.toLocaleString(locale === "en" ? "en-US" : "th-TH")}
+            {result.total.toLocaleString(intlLocale(locale))}
           </span>{" "}
           {t("resultsFoundAfter")}
         </p>

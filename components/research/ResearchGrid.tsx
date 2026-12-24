@@ -32,7 +32,7 @@ export default function ResearchGrid({
 
   if (view === "list") {
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col border-t border-ink">
         {items.map((item) => (
           <ResearchListItem key={item.id} item={item} categories={categories} footerMode={footerMode} />
         ))}

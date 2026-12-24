@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Thai, Noto_Serif_Lao } from "next/font/google";
+import { Noto_Sans_Lao, Noto_Sans_Thai, Noto_Serif_Lao, Noto_Serif_Thai } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
@@ -9,6 +9,21 @@ const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-noto-thai",
+  display: "swap",
+});
+
+// Redesign A: เนื้อหาภาษาลาวใช้ sans, หัวเรื่องใช้ serif (ดู globals.css)
+const notoSansLao = Noto_Sans_Lao({
+  subsets: ["lao"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-lao-sans",
+  display: "swap",
+});
+
+const notoSerifThai = Noto_Serif_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-noto-serif-thai",
   display: "swap",
 });
 
@@ -45,7 +60,7 @@ export const metadata: Metadata = {
 // metadata (Next.js 15 deprecate metadata.themeColor แล้ว — ใส่ใน metadata
 // จะขึ้น console warning ตอน build/dev แม้ยังทำงานได้ก็ตาม)
 export const viewport: Viewport = {
-  themeColor: "#2D4A8C",
+  themeColor: "#0D5C63",
 };
 
 /**
@@ -71,7 +86,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${notoSansThai.variable} ${notoSerifLao.variable}`}
+      className={`${notoSansThai.variable} ${notoSansLao.variable} ${notoSerifThai.variable} ${notoSerifLao.variable}`}
       suppressHydrationWarning
     >
       <body

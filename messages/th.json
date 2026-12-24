@@ -171,7 +171,8 @@
         "source": "แหล่งที่มา",
         "viewSource": "ดูต้นฉบับ",
         "opensInNewTab": "เปิดในแท็บใหม่"
-      }
+      },
+      "organizationLabel": "หน่วยงาน"
     },
     "searchModeAll": "ค้นหาทั้งหมด",
     "searchModeBibliographic": "ข้อมูลบรรณานุกรม",
@@ -2473,5 +2474,22 @@
     "termsConfirm": "ข้าพเจ้ายอมรับเงื่อนไขการใช้งานเอกสาร และจะใช้เอกสารนี้ตามวัตถุประสงค์ที่ระบุไว้เท่านั้น",
     "cancel": "ยกเลิก",
     "submit": "ส่งคำขอ"
+  },
+  "researchActions": {
+    "favorite": "เพิ่มรายการโปรด",
+    "favorited": "อยู่ในรายการโปรด",
+    "share": "แชร์",
+    "linkCopied": "คัดลอกลิงก์แล้ว",
+    "cite": "อ้างอิง",
+    "copied": "คัดลอกแล้ว",
+    "copyCitation": "คัดลอกข้อความอ้างอิง",
+    "download": "ดาวน์โหลดไฟล์",
+    "downloaded": "ดาวน์โหลดแล้ว",
+    "downloadError": "ไม่สามารถดาวน์โหลดไฟล์ได้",
+    "downloadBlockedReadOnly": "ไม่สามารถดาวน์โหลดได้ (อ่านออนไลน์เท่านั้น)",
+    "downloadBlockedMetadata": "ไม่สามารถดาวน์โหลดได้ (แสดงข้อมูลเบื้องต้นเท่านั้น)",
+    "genericError": "เกิดข้อผิดพลาด",
+    "foundInDocument": "พบในเนื้อหาเอกสาร",
+    "ocrMayBeInaccurate": "(จาก OCR อาจคลาดเคลื่อน)"
   }
 }

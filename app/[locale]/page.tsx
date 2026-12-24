@@ -3,12 +3,11 @@ import { getTranslations } from "next-intl/server";
 import Hero from "@/components/home/Hero";
 import CategorySection from "@/components/home/CategorySection";
 import ResearchSection from "@/components/home/ResearchSection";
-import { SHELF_SIZE } from "@/components/home/shelf/types";
+import Container from "@/components/ui/Container";
 import {
   getLatestResearch,
   getPopularResearch,
   getPublishedResearchStats,
-  getShelfResearch,
 } from "@/lib/data/research.server";
 import { getCategories } from "@/lib/data/categories.server";
 import { getPublicHomeSettings } from "@/lib/data/settings.server";
@@ -43,30 +42,36 @@ export default async function HomePage() {
     getPublishedResearchStats(),
   ]);
 
-  const [latest, popular, shelf] = await Promise.all([
+  const [latest, popular] = await Promise.all([
     getLatestResearch(settings.homepageLatestCount),
     getPopularResearch(settings.homepagePopularCount),
-    getShelfResearch(SHELF_SIZE),
   ]);
+  const categoryCount = categories.filter((c) => (researchStats.countByCategoryId[c.id] ?? 0) > 0).length;
 
   return (
     <>
-      <Hero allCategories={categories} shelf={shelf} />
-      <CategorySection categories={categories} countByCategoryId={researchStats.countByCategoryId} />
-      <ResearchSection
-        title={t("latestTitle")}
-        description={t("latestDescription")}
-        items={latest}
-        categories={categories}
-        variant="latest"
-      />
-      <ResearchSection
-        title={t("popularTitle")}
-        description={t("popularDescription")}
-        items={popular}
-        categories={categories}
-        variant="popular"
-      />
+      <Hero publishedCount={researchStats.totalCount} categoryCount={categoryCount} />
+      <Container className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-[280px_1fr] lg:gap-14">
+        <aside>
+          <CategorySection categories={categories} countByCategoryId={researchStats.countByCategoryId} />
+        </aside>
+        <div className="flex min-w-0 flex-col gap-12">
+          <ResearchSection
+            title={t("latestTitle")}
+            description={t("latestDescription")}
+            items={latest}
+            categories={categories}
+            variant="latest"
+          />
+          <ResearchSection
+            title={t("popularTitle")}
+            description={t("popularDescription")}
+            items={popular}
+            categories={categories}
+            variant="popular"
+          />
+        </div>
+      </Container>
     </>
   );
 }
