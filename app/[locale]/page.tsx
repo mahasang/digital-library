@@ -52,10 +52,11 @@ export default async function HomePage() {
     <>
       <Hero publishedCount={researchStats.totalCount} categoryCount={categoryCount} />
       <Container className="grid grid-cols-1 gap-12 py-12 lg:grid-cols-[280px_1fr] lg:gap-14">
-        <aside>
+        {/* มือถือ: รายการงานวิจัยขึ้นก่อน ดัชนีสาขาตามหลัง */}
+        <aside className="order-2 lg:order-1">
           <CategorySection categories={categories} countByCategoryId={researchStats.countByCategoryId} />
         </aside>
-        <div className="flex min-w-0 flex-col gap-12">
+        <div className="order-1 flex min-w-0 flex-col gap-12 lg:order-2">
           <ResearchSection
             title={t("latestTitle")}
             description={t("latestDescription")}
