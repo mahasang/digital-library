@@ -23,38 +23,42 @@
    * keeps native chrome in sync with the rest of the page. */
   color-scheme: light;
 
-  --color-background: #F5F2ED;
+  /* Redesign A (คลังเอกสาร): ขาว + น้ำเงินอมเขียวเข้ม + ทองวัด */
+  --color-background: #FFFFFF;
   /* เวทีชั้นหนังสือบน hero เก็บเป็นค่า RGB เพื่อให้ใช้กับ opacity ของ Tailwind ได้ */
   --stage: 231 226 216;
   --stage-ink: 43 33 24;
   --stage-muted: 92 77 60;
   --stage-panel: 244 238 226;
-  --color-surface: #FDFCFA;
-  --color-surface-muted: #EDE9E2;
-  --color-surface-translucent: rgba(253, 252, 250, 0.95);
-  --color-border: #DDD8CF;
-  --color-border-strong: #C5BEB2;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F2F4F5;
+  --color-surface-translucent: rgba(255, 255, 255, 0.95);
+  --color-border: #D9DFE2;
+  --color-border-strong: #B8C3C8;
 
-  --color-ink: #1A2235;
-  --color-ink-soft: #4A5568;
-  --color-ink-faint: #7A8599;
+  --color-ink: #12232E;
+  --color-ink-soft: #3F5059;
+  --color-ink-faint: #5B6B73;
 
-  --color-accent: #2D4A8C;
-  --color-accent-strong: #1E3363;
-  --color-accent-pressed: #1E3363;
-  --color-accent-soft: #E8EDF8;
-  --color-accent-soft-hover: #D8E0F2;
-  --color-accent-ink: #1E3363;
+  --color-accent: #0D5C63;
+  --color-accent-strong: #08393D;
+  --color-accent-pressed: #08393D;
+  --color-accent-soft: #E3F0F0;
+  --color-accent-soft-hover: #CFE5E6;
+  --color-accent-ink: #08393D;
+  /* ทองวัด: ใช้เป็นพื้นหรือเส้นตกแต่งเท่านั้น (บนขาวได้แค่ 3.3:1) ตัวอักษรสีทองใช้ --color-gilt-ink */
+  --color-gilt: #B5852A;
+  --color-gilt-ink: #8A6420;
 
   --color-success: #0f766e;
   --color-warning: #9a5b06;
   --color-danger: #c0152f;
   --color-info: #6941c6;
 
-  --color-focus-ring: #2D4A8C;
+  --color-focus-ring: #0D5C63;
 
-  --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.06);
-  --shadow-md: 0 6px 20px rgba(20, 33, 61, 0.08);
+  --shadow-sm: 0 1px 2px rgba(18, 35, 46, 0.06);
+  --shadow-md: 0 6px 20px rgba(18, 35, 46, 0.08);
 
   /* Tailwind's stock palette, remapped so every existing bg-gray-500,
    * text-red-600, border-green-200, etc. across the whole app becomes
@@ -85,21 +89,19 @@
   --purple-500: #a855f7; --purple-600: #9333ea; --purple-700: #7e22ce; --purple-800: #6b21a8; --purple-900: #581c87;
 }
 
-/* Noto Serif Lao — ใช้เฉพาะ locale ลาว (/lo/*) เท่านั้น */
-:lang(lo) {
-  font-family: var(--font-noto-lao), ui-serif, serif;
+/*
+ * Redesign A — ตัวอักษร: เนื้อหาเป็น sans หัวเรื่อง h1/h2 เป็น serif (ห้องสมุด)
+ * ทั้งสองชุดเรียงฟอนต์ไทยก่อนแล้วตามด้วยฟอนต์ลาว (ดู fontFamily ใน tailwind.config.ts)
+ * อักษรลาวจึงใช้ Noto Sans/Serif Lao ได้เองในทุกภาษาของหน้า ไม่ต้องผูกกับ :lang
+ * :where() ทำให้ font-family ของหัวเรื่องมี specificity 0 คลาส font-sans บนหัวเรื่องจึงชนะได้
+ * line-height ของหัวเรื่องลาว 1.5 รองรับสระบน-ล่างของอักษรลาว
+ */
+:where(h1, h2) {
+  font-family: var(--font-noto-serif-thai), var(--font-noto-lao), ui-serif, serif;
 }
 
-/*
- * Hallmark — Phase UI-5: Lao heading typography.
- * body (/lo/) ใช้ Noto Serif Lao (block บน) แต่ heading ต้องการ weight
- * สูงกว่าและ line-height ที่รองรับ ascender/descender ของ script ลาว
- * font-family ซ้ำเพื่อ explicit override กรณีที่ browser specificity เล่นตลก
- * line-height: 1.5 (ต่ำกว่า body 1.8) เพราะ heading มักสั้นกว่า 1 บรรทัด
- */
 :lang(lo) h1,
 :lang(lo) h2 {
-  font-family: var(--font-noto-lao), ui-serif, serif;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -108,36 +110,38 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --color-background: #0D1525;
+    --color-background: #0B1A1D;
     --stage: 20 30 48;
     --stage-ink: 240 234 222;
     --stage-muted: 178 170 156;
     --stage-panel: 26 38 64;
-    --color-surface: #141E30;
-    --color-surface-muted: #1A2640;
-    --color-surface-translucent: rgba(13, 21, 37, 0.92);
-    --color-border: #283554;
-    --color-border-strong: #354470;
+    --color-surface: #10242A;
+    --color-surface-muted: #163038;
+    --color-surface-translucent: rgba(11, 26, 29, 0.92);
+    --color-border: #22414A;
+    --color-border-strong: #2F5560;
 
-    --color-ink: #eef1f8;
-    --color-ink-soft: #aab4cc;
-    --color-ink-faint: #7986a6;
+    --color-ink: #EAF2F2;
+    --color-ink-soft: #A9BFC2;
+    --color-ink-faint: #7F9A9E;
 
-    /* Dark accent = lighter tints of the brand blue (tailwind `brand` scale).
-     * #4A6FC4 keeps 4.8:1 with white text on filled buttons. */
-    --color-accent: #4A6FC4;
-    --color-accent-strong: #7F9AD9;
-    --color-accent-pressed: #3A5EAE;
-    --color-accent-soft: #1A2A4A;
-    --color-accent-soft-hover: #24375C;
-    --color-accent-ink: #AABDE8;
+    /* Dark accent = lighter tints of the brand teal (tailwind `brand` scale).
+     * #1F7C83 keeps 4.9:1 with white text on filled buttons. */
+    --color-accent: #1F7C83;
+    --color-accent-strong: #6FB9BE;
+    --color-accent-pressed: #1A767D;
+    --color-accent-soft: #12343A;
+    --color-accent-soft-hover: #184249;
+    --color-accent-ink: #9FD3D6;
+    --color-gilt: #C99A3E;
+    --color-gilt-ink: #E0BB6E;
 
     --color-success: #6fe0d3;
     --color-warning: #f0b45e;
     --color-danger: #ff9fb0;
     --color-info: #c3aefc;
 
-    --color-focus-ring: #7F9AD9;
+    --color-focus-ring: #6FB9BE;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -165,36 +169,38 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-background: #0D1525;
+  --color-background: #0B1A1D;
   --stage: 20 30 48;
   --stage-ink: 240 234 222;
   --stage-muted: 178 170 156;
   --stage-panel: 26 38 64;
-  --color-surface: #141E30;
-  --color-surface-muted: #1A2640;
-  --color-surface-translucent: rgba(13, 21, 37, 0.92);
-  --color-border: #283554;
-  --color-border-strong: #354470;
+  --color-surface: #10242A;
+  --color-surface-muted: #163038;
+  --color-surface-translucent: rgba(11, 26, 29, 0.92);
+  --color-border: #22414A;
+  --color-border-strong: #2F5560;
 
-  --color-ink: #eef1f8;
-  --color-ink-soft: #aab4cc;
-  --color-ink-faint: #7986a6;
+  --color-ink: #EAF2F2;
+  --color-ink-soft: #A9BFC2;
+  --color-ink-faint: #7F9A9E;
 
-  /* Dark accent = lighter tints of the brand blue — must stay bit-for-bit
+  /* Dark accent = lighter tints of the brand teal — must stay bit-for-bit
    * identical to the @media block above */
-  --color-accent: #4A6FC4;
-  --color-accent-strong: #7F9AD9;
-  --color-accent-pressed: #3A5EAE;
-  --color-accent-soft: #1A2A4A;
-  --color-accent-soft-hover: #24375C;
-  --color-accent-ink: #AABDE8;
+  --color-accent: #1F7C83;
+  --color-accent-strong: #6FB9BE;
+  --color-accent-pressed: #1A767D;
+  --color-accent-soft: #12343A;
+  --color-accent-soft-hover: #184249;
+  --color-accent-ink: #9FD3D6;
+  --color-gilt: #C99A3E;
+  --color-gilt-ink: #E0BB6E;
 
   --color-success: #6fe0d3;
   --color-warning: #f0b45e;
   --color-danger: #ff9fb0;
   --color-info: #c3aefc;
 
-  --color-focus-ring: #7F9AD9;
+  --color-focus-ring: #6FB9BE;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -400,7 +406,7 @@ body {
 /*
  * Phase UI-Redesign: reader-shell dark synced to the new Premium palette —
  * deliberately a shade darker than the site's own dark background
- * (--color-background: #0D1525) per the redesign brief ("darker than site
+ * (--color-background: #0B1A1D) per the redesign brief ("darker than site
  * dark bg"), not a 1:1 pull like light mode below. --reader-ink-faint/
  * -control-hover/-page-slot-bg aren't named in the redesign brief but are
  * read by FlipbookViewer.tsx (toolbar hover, faint captions, loading
@@ -416,7 +422,7 @@ body {
   --reader-ink-faint: #6B7280;
   --reader-control-hover: #1D202D;
   --reader-page-slot-bg: #13151D;
-  --reader-accent: #7F9AD9;
+  --reader-accent: #6FB9BE;
 }
 
 /*
@@ -426,13 +432,13 @@ body {
  * was just pointing at the stale pre-redesign values).
  */
 .reader-shell[data-reader-theme="light"] {
-  --reader-bg: #F5F2ED;
-  --reader-surface: #FDFCFA;
-  --reader-border: #DDD8CF;
-  --reader-ink: #1A2235;
-  --reader-ink-soft: #4A5568;
-  --reader-ink-faint: #7A8599;
-  --reader-control-hover: #EDE9E2;
-  --reader-page-slot-bg: #F5F2ED;
-  --reader-accent: #2D4A8C;
+  --reader-bg: #F2F4F5;
+  --reader-surface: #FFFFFF;
+  --reader-border: #D9DFE2;
+  --reader-ink: #12232E;
+  --reader-ink-soft: #3F5059;
+  --reader-ink-faint: #5B6B73;
+  --reader-control-hover: #E6EBED;
+  --reader-page-slot-bg: #F2F4F5;
+  --reader-accent: #0D5C63;
 }

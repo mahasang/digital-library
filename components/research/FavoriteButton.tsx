@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Heart, Loader2 } from "lucide-react";
 import { toggleFavoriteAction } from "@/app/[locale]/research/[id]/actions";
@@ -19,6 +20,7 @@ export default function FavoriteButton({
   variant?: "default" | "compact";
 }) {
   const router = useRouter();
+  const t = useTranslations("researchActions");
   const [favorited, setFavorited] = useState(initialFavorited);
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export default function FavoriteButton({
     setIsPending(false);
 
     if (result.error || result.favorited === null) {
-      setError(result.error ?? "เกิดข้อผิดพลาด");
+      setError(result.error ?? t("genericError"));
       return;
     }
 
@@ -62,7 +64,7 @@ export default function FavoriteButton({
           ) : (
             <Heart className={`h-3.5 w-3.5 ${favorited ? "fill-red-600" : ""}`} />
           )}
-          {favorited ? "อยู่ในรายการโปรด" : "เพิ่มรายการโปรด"}
+          {favorited ? t("favorited") : t("favorite")}
         </button>
         {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
@@ -87,7 +89,7 @@ export default function FavoriteButton({
         ) : (
           <Heart className={`h-4 w-4 ${favorited ? "fill-red-600" : ""}`} />
         )}
-        {favorited ? "อยู่ในรายการโปรด" : "เพิ่มในรายการโปรด"}
+        {favorited ? t("favorited") : t("favorite")}
       </button>
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>

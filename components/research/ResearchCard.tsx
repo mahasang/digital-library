@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Eye, Download, Calendar, FileSearch, CalendarClock, Star } from "lucide-react";
 import AccessBadge from "@/components/research/AccessBadge";
 import CategoryCover from "@/components/research/CategoryCover";
 import { hasRealCoverImage } from "@/lib/categoryCover";
 import { getCategoryName } from "@/lib/categoryName";
+import { formatPublishedDate, intlLocale } from "@/lib/formatDate";
 import type { Category, ResearchItem } from "@/types/research";
 
 
@@ -14,17 +15,6 @@ export interface ResearchCardItem extends ResearchItem {
   snippetMatchStart?: number | null;
   snippetMatchEnd?: number | null;
   isOcrMatch?: boolean;
-}
-
-/** จัดรูปแบบวันที่เผยแพร่แบบไทย (ปี พ.ศ.) — ใช้เฉพาะโหมด footerMode="recency" */
-function formatPublishedDate(publishedAt: string): string | null {
-  const date = new Date(publishedAt);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("th-TH-u-ca-buddhist", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date);
 }
 
 /** ไฮไลต์ช่วงที่ตรงกับคำค้นหาใน snippet — แบ่งเป็น text node ล้วนๆ แล้วห่อ
@@ -80,9 +70,11 @@ export default function ResearchCard({
   priority?: boolean;
 }) {
   const locale = useLocale();
+  const t = useTranslations("research.detail");
+  const tAction = useTranslations("researchActions");
   const category = categories.find((c) => c.id === item.categoryId);
   const showRealCover = hasRealCoverImage(item.coverImage);
-  const publishedLabel = footerMode === "recency" ? formatPublishedDate(item.publishedAt) : null;
+  const publishedLabel = footerMode === "recency" ? formatPublishedDate(item.publishedAt, locale) : null;
 
   return (
     <Link
@@ -93,7 +85,7 @@ export default function ResearchCard({
         {showRealCover ? (
           <Image
             src={item.coverImage}
-            alt={`ปกงานวิจัย: ${item.titleTh}`}
+            alt={t("coverAlt", { title: item.titleTh })}
             fill
             priority={priority}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
@@ -129,9 +121,9 @@ export default function ResearchCard({
           <div className="rounded-lg bg-amber-50 p-2 text-xs leading-relaxed text-gray-600">
             <p className="mb-1 flex items-center gap-1 text-[11px] font-medium text-amber-700">
               <FileSearch className="h-3 w-3" />
-              พบในเนื้อหาเอกสาร
+              {tAction("foundInDocument")}
               {item.isOcrMatch && (
-                <span className="font-normal text-amber-600">(จาก OCR อาจคลาดเคลื่อน)</span>
+                <span className="font-normal text-amber-600">{tAction("ocrMayBeInaccurate")}</span>
               )}
             </p>
             <p className="line-clamp-3">
@@ -167,11 +159,11 @@ export default function ResearchCard({
             )}
             <span className="flex items-center gap-1">
               <Eye className="h-3.5 w-3.5" />
-              {item.views.toLocaleString("th-TH")}
+              {item.views.toLocaleString(intlLocale(locale))}
             </span>
             <span className="flex items-center gap-1">
               <Download className="h-3.5 w-3.5" />
-              {item.downloads.toLocaleString("th-TH")}
+              {item.downloads.toLocaleString(intlLocale(locale))}
             </span>
           </span>
         </div>

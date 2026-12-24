@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Share2, Check } from "lucide-react";
 
 /** ปุ่มแชร์ฝั่งไคลเอนต์ล้วนๆ — ใช้ Web Share API ของเบราว์เซอร์ถ้ามี (ส่วนใหญ่
  * บนมือถือ) ไม่มีก็คัดลอกลิงก์หน้านี้แทน ไม่มีการเรียก API เซิร์ฟเวอร์เพิ่มเติม */
 export default function ShareButton({ title }: { title: string }) {
+  const t = useTranslations("researchActions");
   const [copied, setCopied] = useState(false);
 
   async function handleClick() {
@@ -41,7 +43,7 @@ export default function ShareButton({ title }: { title: string }) {
       ) : (
         <Share2 className="h-3.5 w-3.5" />
       )}
-      {copied ? "คัดลอกลิงก์แล้ว" : "แชร์"}
+      {copied ? t("linkCopied") : t("share")}
     </button>
   );
 }

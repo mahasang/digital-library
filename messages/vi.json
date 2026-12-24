@@ -171,7 +171,8 @@
         "source": "Nguồn",
         "viewSource": "Xem bản gốc",
         "opensInNewTab": "mở trong tab mới"
-      }
+      },
+      "organizationLabel": "Đơn vị"
     },
     "searchModeAll": "Search All",
     "searchModeBibliographic": "Bibliographic Data",
@@ -2473,5 +2474,22 @@
     "termsConfirm": "I accept the terms of use for this document and will use it only for the stated purpose",
     "cancel": "Cancel",
     "submit": "Submit request"
+  },
+  "researchActions": {
+    "favorite": "Thêm vào yêu thích",
+    "favorited": "Đã yêu thích",
+    "share": "Chia sẻ",
+    "linkCopied": "Đã sao chép liên kết",
+    "cite": "Trích dẫn",
+    "copied": "Đã sao chép",
+    "copyCitation": "Sao chép trích dẫn",
+    "download": "Tải tệp xuống",
+    "downloaded": "Đã tải xuống",
+    "downloadError": "Không thể tải tệp xuống",
+    "downloadBlockedReadOnly": "Không thể tải xuống (chỉ đọc trực tuyến)",
+    "downloadBlockedMetadata": "Không thể tải xuống (chỉ có thông tin tóm tắt)",
+    "genericError": "Đã xảy ra lỗi",
+    "foundInDocument": "Tìm thấy trong tài liệu",
+    "ocrMayBeInaccurate": "(từ OCR, có thể không chính xác)"
   }
 }

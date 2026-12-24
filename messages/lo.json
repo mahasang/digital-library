@@ -171,7 +171,8 @@
         "source": "ແຫຼ່ງທີ່ມາ",
         "viewSource": "ເບິ່ງຕົ້ນສະບັບ",
         "opensInNewTab": "ເປີດໃນແຖບໃໝ່"
-      }
+      },
+      "organizationLabel": "ໜ່ວຍງານ"
     },
     "searchModeAll": "ຄົ້ນຫາທັງຫມົດ",
     "searchModeBibliographic": "ຂໍ້ມູນບັນນານຸກົມ",
@@ -2473,5 +2474,22 @@
     "termsConfirm": "ຂ້າພະເຈົ້າຍອມຮັບເງື່ອນໄຂການໃຊ້ງານເອກະສານ ແລະຈະໃຊ້ເອກະສານນີ້ຕາມຈຸດປະສົງທີ່ລະບຸໄວ້ເທົ່ານັ້ນ",
     "cancel": "ຍົກເລີກ",
     "submit": "ສົ່ງຄຳຂໍ"
+  },
+  "researchActions": {
+    "favorite": "ເພີ່ມລາຍການທີ່ມັກ",
+    "favorited": "ຢູ່ໃນລາຍການທີ່ມັກ",
+    "share": "ແບ່ງປັນ",
+    "linkCopied": "ສຳເນົາລິ້ງແລ້ວ",
+    "cite": "ອ້າງອີງ",
+    "copied": "ສຳເນົາແລ້ວ",
+    "copyCitation": "ສຳເນົາຂໍ້ຄວາມອ້າງອີງ",
+    "download": "ດາວໂຫຼດໄຟລ໌",
+    "downloaded": "ດາວໂຫຼດແລ້ວ",
+    "downloadError": "ບໍ່ສາມາດດາວໂຫຼດໄຟລ໌ໄດ້",
+    "downloadBlockedReadOnly": "ດາວໂຫຼດບໍ່ໄດ້ (ອ່ານອອນລາຍເທົ່ານັ້ນ)",
+    "downloadBlockedMetadata": "ດາວໂຫຼດບໍ່ໄດ້ (ສະແດງຂໍ້ມູນເບື້ອງຕົ້ນເທົ່ານັ້ນ)",
+    "genericError": "ເກີດຂໍ້ຜິດພາດ",
+    "foundInDocument": "ພົບໃນເນື້ອຫາເອກະສານ",
+    "ocrMayBeInaccurate": "(ຈາກ OCR ອາດຄາດເຄື່ອນ)"
   }
 }

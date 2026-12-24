@@ -1,63 +1,49 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import Container from "@/components/ui/Container";
 import HomeSearchBox from "@/components/home/HomeSearchBox";
-import HeroShelf from "@/components/home/shelf/HeroShelf";
-import StaticShelfList from "@/components/home/shelf/StaticShelfList";
-import { toShelfBook } from "@/components/home/shelf/toShelfBook";
-import type { Category, ResearchItem } from "@/types/research";
 
 /**
- * Hallmark — หน้าแรก H1 (UI/UX)
+ * Redesign A (คลังเอกสาร) — จอแรกคือการค้นหา: หัวเรื่อง serif ขนาดใหญ่บนแถบสีหลัก
+ * ช่องค้นหาเต็มความกว้าง (ค้นได้ทั้งชื่อเรื่องและเนื้อหา PDF ที่ /research) และบรรทัดสถิติสั้นๆ
+ * แทนชั้นหนังสือ 3D เดิม เพื่อให้จอแรกโหลดเร็วบนเครือข่ายมือถือ
  *
- * ชั้นหนังสือคือตัวเอกของหน้าจอแรก ส่วนหัวข้อและช่องค้นหาเป็นบล็อกเล็กมุมซ้ายบน
- * ทางลัดหมวดหมู่อยู่ใน CategorySection ถัดไปจึงไม่ซ้ำไว้ที่นี่
- * ดูรายละเอียดของชั้นที่ components/home/shelf/
- *
- * ไม่มีการดึงข้อมูลในคอมโพเนนต์นี้ — รับทุกอย่างเป็น props จาก app/[locale]/page.tsx
+ * ไม่มีการดึงข้อมูลในคอมโพเนนต์นี้ — รับจำนวนเป็น props จาก app/[locale]/page.tsx
  */
 export default async function Hero({
-  allCategories,
-  shelf,
+  publishedCount,
+  categoryCount,
 }: {
-  /** หมวดหมู่ทั้งหมด ใช้หาหมวดหมู่ของปกบนชั้นหนังสือ */
-  allCategories: Category[];
-  /** งานล่าสุดสำหรับชั้นหนังสือ พร้อมบทคัดย่อ — ถ้ามีน้อยกว่า 2 เล่มจะไม่แสดงชั้น */
-  shelf: ResearchItem[];
+  publishedCount: number;
+  /** นับเฉพาะหมวดที่มีงานเผยแพร่แล้ว */
+  categoryCount: number;
 }) {
   const t = await getTranslations("home");
-  const locale = await getLocale();
-
-  const intro = (
-    <>
-      <h1 className="text-sm font-medium leading-snug text-stage-ink">
-        {t("heroHeadingLine1")} {t("heroHeadingLine2")}
-      </h1>
-      <div className="mt-3">
-        <HomeSearchBox />
-      </div>
-      <Link
-        href="/research"
-        className="mt-1 inline-flex min-h-9 items-center text-sm text-stage-ink underline decoration-stage-ink/40 underline-offset-4 transition-colors hover:decoration-stage-ink"
-      >
-        {t("browseAllResearch")}
-      </Link>
-    </>
-  );
-
-  if (shelf.length < 2) {
-    return (
-      <section className="bg-stage px-4 py-12">
-        <div className="mx-auto max-w-md">{intro}</div>
-      </section>
-    );
-  }
 
   return (
-    <HeroShelf
-      books={shelf.map((item) => toShelfBook(item, allCategories, locale))}
-      intro={intro}
-    >
-      <StaticShelfList items={shelf} categories={allCategories} />
-    </HeroShelf>
+    <section className="bg-brand-600 text-white">
+      <Container className="py-14 sm:py-20">
+        <h1 className="max-w-3xl text-3xl font-semibold leading-snug sm:text-[2.75rem] sm:leading-[1.4]">
+          {t("heroHeadingLine1")} {t("heroHeadingLine2")}
+        </h1>
+        <div className="mt-8 max-w-3xl">
+          <HomeSearchBox />
+        </div>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-brand-100">
+          <span>
+            {publishedCount} {t("statPublished")}
+          </span>
+          <span>
+            {categoryCount} {t("statCategories")}
+          </span>
+          <Link
+            href="/research"
+            className="text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+          >
+            {t("browseAllResearch")}
+          </Link>
+        </p>
+      </Container>
+    </section>
   );
 }

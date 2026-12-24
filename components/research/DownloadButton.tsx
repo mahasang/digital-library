@@ -23,6 +23,7 @@ export default function DownloadButton({
   hasDownloadGrant?: boolean;
 }) {
   const t = useTranslations("download");
+  const tAction = useTranslations("researchActions");
   const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const allowed = canDownload(accessLevel) || hasDownloadGrant;
@@ -44,7 +45,7 @@ export default function DownloadButton({
     const result = await requestDownloadUrlAction(researchSlug);
 
     if (result.error || !result.url) {
-      setError(result.error ?? "ไม่สามารถดาวน์โหลดไฟล์ได้");
+      setError(result.error ?? tAction("downloadError"));
       setStatus("idle");
       return;
     }
@@ -63,9 +64,7 @@ export default function DownloadButton({
         className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 px-6 py-3 text-sm font-medium text-gray-500 sm:w-auto"
       >
         <Lock className="h-4 w-4" />
-        ไม่สามารถดาวน์โหลดได้ (
-        {accessLevel === "read_only" ? "อ่านออนไลน์เท่านั้น" : "แสดงข้อมูลเบื้องต้นเท่านั้น"}
-        )
+        {accessLevel === "read_only" ? tAction("downloadBlockedReadOnly") : tAction("downloadBlockedMetadata")}
       </button>
     );
   }
@@ -84,10 +83,10 @@ export default function DownloadButton({
           <Download className="h-4 w-4" />
         )}
         {status === "loading"
-          ? "กำลังเตรียมไฟล์..."
+          ? t("preparing")
           : status === "done"
-            ? "ดาวน์โหลดแล้ว"
-            : "ดาวน์โหลดไฟล์"}
+            ? tAction("downloaded")
+            : tAction("download")}
       </button>
       {/* status === "loading" คือช่วงรอ signed URL จาก Server Action เท่านั้น —
           หลังจากนั้น browser เป็นผู้โหลดไฟล์เองผ่าน native download (ไม่ใช่
