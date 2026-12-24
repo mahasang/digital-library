@@ -81,7 +81,7 @@ export default function FilterBar({
   }
 
   return (
-    <div className="border-y border-ink bg-surface py-4 sm:py-5">
+    <div className="bg-surface">
       <form
         role="search"
         onSubmit={handleSubmit}
