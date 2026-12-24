@@ -12,7 +12,7 @@ import { isServiceRoleConfigured } from "@/lib/supabase/config";
  * งานไม่ได้ — ความเสี่ยงที่ยอมรับได้เพราะมี validation/RLS ชั้นอื่นอยู่แล้ว
  *
  * เรียกผ่าน Service Role client เท่านั้น — `check_rate_limit()` ถูก revoke
- * สิทธิ์จาก anon/authenticated แล้ว (migration 20261221100000) เพื่อไม่ให้ใคร
+ * สิทธิ์จาก anon/authenticated แล้ว (migration 20261224034804) เพื่อไม่ให้ใคร
  * ก็ได้ที่ถือ anon key เรียก RPC ตรงด้วย key ของคนอื่น (เช่น `login:<IP เหยื่อ>`)
  * จนเจ้าของ IP นั้นล็อกอินไม่ได้ หรือเขียนแถวขยะลง rate_limit_events ไม่จำกัด
  */
