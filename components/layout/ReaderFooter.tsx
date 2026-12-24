@@ -20,7 +20,7 @@ export default function ReaderFooter({ settings }: { settings: AppSettings }) {
     <footer className="border-t border-gray-200 bg-gray-50">
       <Container className="flex flex-col items-center gap-3 py-6 text-center sm:flex-row sm:justify-between sm:text-left">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-600 text-white">
+          <span className="flex h-7 w-7 items-center justify-center border-b-2 border-gilt bg-brand-600 text-white">
             <BookOpen className="h-4 w-4" />
           </span>
           <span className="text-sm font-semibold text-gray-900">{settings.siteName}</span>

@@ -56,7 +56,7 @@ export default function BlogCard({
             />
           </div>
         ) : (
-          <div className="aspect-video w-full bg-gradient-to-br from-indigo-100 via-blue-50 to-violet-100" />
+          <div className="aspect-video w-full bg-gradient-to-br from-brand-50 to-brand-100" />
         )}
       </Link>
 

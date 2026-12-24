@@ -344,11 +344,12 @@ body {
  * shelf and a 280px card.
  */
 .cover-cloth {
-  --cloth: #27427F;
-  --cloth-deep: #1C3163;
-  --foil: #F1E8D6;
-  --foil-soft: #C9C6BE;
-  --foil-line: rgba(241, 232, 214, 0.22);
+  /* Redesign A: ผ้าปกสีน้ำเงินอมเขียวกับตัวอักษรทอง */
+  --cloth: #0D5C63;
+  --cloth-deep: #08393D;
+  --foil: #F3E3BF;
+  --foil-soft: #CFE5E6;
+  --foil-line: rgba(243, 227, 191, 0.28);
   container-type: inline-size;
   background: var(--cloth);
   color: var(--foil);
@@ -393,14 +394,13 @@ body {
  * explicitly toggles it. See components/research/FlipbookViewer.tsx.
  */
 /*
- * Hallmark — Phase UI-2: Spine line — signature element ของ section heading
- * ทั่วทั้งเว็บ ใช้ var(--color-accent) เพื่อให้ dark mode ทำงานถูกต้อง
- * อัตโนมัติ ไม่มี border-radius เพราะ spine line ต้องตรง
+ * Redesign A — หัวเรื่องของหน้า (section heading) ขีดเส้นทองใต้หัวเรื่อง
+ * แบบหัวบัตรรายการห้องสมุด แทนแถบสีด้านซ้ายเดิม
  */
 .section-heading {
-  border-left: 3px solid var(--color-accent);
-  padding-left: 0.875rem;
-  border-radius: 0;
+  display: inline-block;
+  padding-bottom: 0.375rem;
+  border-bottom: 2px solid var(--color-gilt);
 }
 
 /*

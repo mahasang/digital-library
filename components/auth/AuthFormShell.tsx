@@ -17,44 +17,25 @@ export default async function AuthFormShell({
 }) {
   const t = await getTranslations("authFormShell");
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gray-50 py-12">
+    // Redesign A — แถบสีหลักพร้อมหัวเรื่อง serif ด้านบน ฟอร์มอยู่ในแผ่นขาวขอบบนสีทองซ้อนขึ้นมา
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-surface-muted">
+      <div className="bg-brand-600 text-white">
+        <Container className="flex max-w-md flex-col items-center pb-14 pt-10 text-center">
+          <Link
+            href="/"
+            aria-label={t("backToHome")}
+            className="flex h-12 w-12 items-center justify-center border-b-2 border-gilt bg-white/10"
+          >
+            <BookOpen className="h-6 w-6 text-white" />
+          </Link>
+          <h1 className="mt-5 text-2xl font-semibold sm:text-3xl">{title}</h1>
+          <p className="mt-2 text-sm text-brand-100">{description}</p>
+        </Container>
+      </div>
 
-      {/* ── Concentric circles background ──
-      <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        {[600, 500, 400, 300, 200].map((size) => (
-          <span
-            key={size}
-            className="absolute rounded-full border border-gray-200"
-            style={{ width: size, height: size }}
-          />
-        ))}
-      </div> */}
-
-      <Container className="relative flex max-w-md flex-col items-center">
-
-        {/* ── Logo icon ── */}
-        <Link href="/" aria-label={t("backToHome")} className="mb-6 flex flex-col items-center gap-3">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 ring-1 ring-brand-100 shadow-sm">
-            <BookOpen className="h-7 w-7 text-brand-600" />
-          </span>
-        </Link>
-
-        {/* ── Card ── */}
-        <div className="w-full">
-          {/* Title */}
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">{title}</h1>
-            <p className="mt-2 text-sm text-gray-500">{description}</p>
-          </div>
-
-          {/* Form content */}
-          {children}
-
-          {/* Footer */}
-          {footer && (
-            <div className="mt-6 text-center text-sm text-gray-500">{footer}</div>
-          )}
-        </div>
+      <Container className="-mt-8 max-w-md pb-12">
+        <div className="border-t-4 border-gilt bg-surface p-6 shadow-elevated-md sm:p-8">{children}</div>
+        {footer && <div className="mt-6 text-center text-sm text-gray-600">{footer}</div>}
       </Container>
     </div>
   );

@@ -146,10 +146,10 @@ export default function SuperAdminSidebar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 border-l-2 px-3 py-2 text-sm font-medium transition-colors ${
                         isActive(item.href)
-                          ? "bg-amber-100 text-amber-800"
-                          : "text-gray-600 hover:bg-amber-50"
+                          ? "border-amber-500 bg-amber-100 text-amber-800"
+                          : "border-transparent text-gray-600 hover:bg-amber-50"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
@@ -192,10 +192,10 @@ export default function SuperAdminSidebar() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-2.5 border-l-2 px-3 py-2 text-sm font-medium transition-colors ${
                         isActive(item.href)
-                          ? "bg-amber-100 text-amber-800"
-                          : "text-gray-600 hover:bg-amber-50 hover:text-amber-800"
+                          ? "border-amber-500 bg-amber-100 text-amber-800"
+                          : "border-transparent text-gray-600 hover:bg-amber-50 hover:text-amber-800"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
