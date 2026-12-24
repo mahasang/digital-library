@@ -22,9 +22,9 @@ export function FooterSkeleton() {
     <div
       role="status"
       aria-label="กำลังโหลดส่วนท้ายเว็บไซต์"
-      className="border-t border-gray-200 bg-gray-50 py-10"
+      className="border-t-4 border-gilt bg-brand-800 py-10"
     >
-      <div className="mx-auto h-24 w-full max-w-7xl animate-pulse rounded-lg bg-gray-100" aria-hidden="true" />
+      <div className="mx-auto h-24 w-full max-w-7xl animate-pulse rounded-lg bg-white/10" aria-hidden="true" />
     </div>
   );
 }

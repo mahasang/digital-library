@@ -106,6 +106,13 @@ const config: Config = {
         "body-sm": ["0.875rem", { lineHeight: "1.55" }],
         caption: ["0.8125rem", { lineHeight: "1.4", fontWeight: "500" }],
       },
+      // Redesign A: มุมเหลี่ยมขึ้นทั้งเว็บ (แบบบัตรรายการห้องสมุด) โดยไม่ต้องแก้คลาส
+      // rounded-lg/xl/2xl ที่ใช้อยู่หลายร้อยจุด ส่วน rounded-full คงเดิม
+      borderRadius: {
+        lg: "0.25rem",
+        xl: "0.375rem",
+        "2xl": "0.5rem",
+      },
       // New elevation keys, additive alongside Tailwind's default
       // shadow-sm..shadow-2xl scale (no existing shadow-* class changes).
       boxShadow: {

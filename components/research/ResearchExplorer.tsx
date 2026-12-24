@@ -190,7 +190,7 @@ export default function ResearchExplorer({
         onSortChange={(value) => updateUrl({ sort: value })}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-100 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <p className="text-sm text-gray-600" aria-live="polite" aria-atomic="true">
           {t("resultsFoundBefore")}{" "}
           <span className="font-semibold text-gray-900">

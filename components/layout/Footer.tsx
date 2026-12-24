@@ -18,28 +18,28 @@ export default function Footer({
   const locale = useLocale();
 
   return (
-    <footer className="border-t border-gray-200 bg-surface">
+    <footer className="border-t-4 border-gilt bg-brand-800 text-brand-100">
       <Container className="grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+            <span className="flex h-9 w-9 items-center justify-center border-b-2 border-gilt bg-brand-600 text-white">
               <BookOpen className="h-5 w-5" />
             </span>
-            <span className="text-sm font-bold text-gray-900">{settings.siteName}</span>
+            <span className="font-serif text-sm font-semibold text-white">{settings.siteName}</span>
           </div>
-          <p className="text-sm leading-relaxed text-gray-500">
+          <p className="text-sm leading-relaxed text-brand-100">
             {t("tagline")}
           </p>
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-gray-900">{t("researchCategories")}</h2>
+          <h2 className="text-sm font-semibold text-white">{t("researchCategories")}</h2>
           <ul className="mt-3 space-y-2">
             {categories.slice(0, 5).map((c) => (
               <li key={c.id}>
                 <Link
                   href={`/research?category=${c.id}`}
-                  className="text-sm text-gray-500 hover:text-accent-ink"
+                  className="text-sm text-brand-100 hover:text-white hover:underline"
                 >
                   {getCategoryName(c, locale)}
                 </Link>
@@ -49,35 +49,35 @@ export default function Footer({
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-gray-900">{t("quickLinks")}</h2>
+          <h2 className="text-sm font-semibold text-white">{t("quickLinks")}</h2>
           <ul className="mt-3 space-y-2">
             <li>
-              <Link href="/research" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/research" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("browseResearch")}
               </Link>
             </li>
             <li>
-              <Link href="/about" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/about" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("about")}
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/contact" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("contact")}
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/privacy" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("privacy")}
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/terms" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("terms")}
               </Link>
             </li>
             <li>
-              <Link href="/register" className="text-sm text-gray-500 hover:text-accent-ink">
+              <Link href="/register" className="text-sm text-brand-100 hover:text-white hover:underline">
                 {t("register")}
               </Link>
             </li>
@@ -85,8 +85,8 @@ export default function Footer({
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-gray-900">{t("contact")}</h2>
-          <ul className="mt-3 space-y-2.5 text-sm text-gray-500">
+          <h2 className="text-sm font-semibold text-white">{t("contact")}</h2>
+          <ul className="mt-3 space-y-2.5 text-sm text-brand-100">
             {settings.contactAddress && (
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
@@ -108,9 +108,9 @@ export default function Footer({
           </ul>
         </div>
       </Container>
-      <div className="border-t border-gray-200 py-4">
+      <div className="border-t border-white/15 py-4">
         <Container>
-          <p className="text-center text-xs text-gray-500">
+          <p className="text-center text-xs text-brand-100">
             © {new Date().getFullYear()} {settings.siteName} {settings.copyrightText}
           </p>
         </Container>

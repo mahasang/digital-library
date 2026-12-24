@@ -274,7 +274,9 @@
     "alreadyRegistered": "This email is already registered. Please sign in or use a different email",
     "passwordTooShort": "Password is too short. Please use at least 8 characters",
     "rateLimitExceeded": "Too many requests. Please try again later",
-    "networkError": "Unable to connect to the system. Please check your internet connection"
+    "networkError": "Unable to connect to the system. Please check your internet connection",
+    "notFoundBody": "Trang này có thể đã được chuyển, xóa hoặc không tồn tại. Hãy thử tìm kiếm nghiên cứu.",
+    "searchResearch": "Tìm kiếm nghiên cứu"
   },
   "dashboard": {
     "pageTitle": "Dashboard",

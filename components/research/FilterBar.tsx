@@ -81,11 +81,11 @@ export default function FilterBar({
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-surface p-4 shadow-elevated-sm sm:p-5">
+    <div className="bg-surface">
       <form
         role="search"
         onSubmit={handleSubmit}
-        className="flex items-center gap-2.5 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 focus-within:border-brand-400 focus-within:bg-surface focus-within:ring-1 focus-within:ring-brand-400"
+        className="flex items-center gap-2.5 border border-border-strong bg-surface px-4 py-3.5 focus-within:border-brand-600 focus-within:ring-1 focus-within:ring-brand-600"
       >
         <Search className="h-5 w-5 shrink-0 text-gray-500" aria-hidden="true" />
         <input
@@ -97,7 +97,7 @@ export default function FilterBar({
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchPlaceholder")}
-          className="w-full border-0 bg-transparent text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-0"
+          className="w-full border-0 bg-transparent text-base text-gray-900 sm:text-lg placeholder:text-gray-500 focus:outline-none focus:ring-0"
         />
       </form>
 
